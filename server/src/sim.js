@@ -9,7 +9,7 @@ const fresh = innings => ({ innings, runs: 0, wickets: 0, legal: 0, striker: 0, 
 let state = fresh(1), seq = 0, queue = Promise.resolve();
 let lastOver = 0;
 
-function apply(s, b) {
+export function apply(s, b) {
   const n = { ...s };
   const swap = () => ([n.striker, n.non] = [n.non, n.striker]);
   n.runs += b.runs + b.extra_runs;
@@ -88,6 +88,7 @@ export async function startSim() {
   }
   const loop = async () => {
     await bowl().catch(e => console.error(e.message));
+    await pool.query('delete from balls where seq <= $1', [seq - 5000]).catch(e => console.error(e.message));
     setTimeout(loop, 2500);
   };
   loop();
