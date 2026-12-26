@@ -7,7 +7,8 @@ import { toMessage } from './ws.js';
 export const matchRouter = Router();
 
 matchRouter.get('/', async (req, res) => {
-  const { rows } = await pool.query('select * from matches');
+  const { rows } = await pool.query(
+    `select m.*, (select coalesce(max(seq),0) from balls where match_id=m.id) as "lastSeq" from matches m`);
   res.json({ matches: rows.map(m => ({ ...m, score: m.id === 'demo' ? scoreOf() : null })) });
 });
 

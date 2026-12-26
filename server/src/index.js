@@ -16,6 +16,8 @@ app.use('/api/auth', authRouter);
 app.use('/api/matches', matchRouter);
 app.use('/api/matches', predictionRouter);
 app.use('/api/matches', chatRouter);
+const dist = new URL('../../client/dist/', import.meta.url).pathname;
+app.use(express.static(process.platform === 'win32' ? dist.slice(1) : dist));
 const port = process.env.PORT || 3000;
 const server = app.listen(port, () => console.log(`Running on ${port}`));
 attachWs(server);
