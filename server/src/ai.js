@@ -40,7 +40,7 @@ setInterval(async () => {
   const batch = pending; pending = []; calls++;
   try {
     const out = await llm(
-      'Write one short cricket commentary line per ball, using only the data given. Never use digits. Output exactly one line per ball as seq|text.',
+      'Write one short cricket commentary line per ball, using only the data given. Never use digits. A four reaches the boundary rope; only a six clears it. Output exactly one line per ball as seq|text.',
       batch.map(r => `${r.seq}|batter ${r.batter}, bowler ${r.bowler}, ${event(r)}`).join('\n'));
     for (const line of out.split('\n')) {
       const [seq, text] = line.split('|');
