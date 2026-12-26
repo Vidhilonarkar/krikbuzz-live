@@ -41,3 +41,8 @@ export function attachWs(server) {
     }
   }, 30000);
 }
+export const viewers = () => clients.size;
+export function emit(matchId, data) {
+  for (const ws of clients)
+    if (ws.matchId === matchId && ws.readyState === 1) ws.send(JSON.stringify(data));
+}

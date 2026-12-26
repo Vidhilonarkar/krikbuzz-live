@@ -1,6 +1,6 @@
 import { pool } from './db/pool.js';
 import { broadcast } from './ws.js';
-
+import { addCommentary } from './ai.js';
 const teams = [
   ['Arjun','Kabir','Rohan','Dev','Ishan','Neel','Vivaan','Aarav','Yash','Om','Raj'],
   ['Sahil','Manav','Kunal','Tej','Aditya','Ravi','Nikhil','Varun','Harsh','Jai','Amit'],
@@ -67,6 +67,7 @@ async function bowlOne() {
   state = next;
   seq++;
   broadcast('demo', rows[0]);
+    addCommentary(rows[0]);
   lastOver = rows[0].over_no;
   if ((!b.extra_type && next.legal % 6 === 0) || next.wickets >= 10)
     await scoreOver(s.innings, lastOver).catch(e => console.error(e.message));
