@@ -2,10 +2,10 @@ import 'dotenv/config';
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
-import authRouter  from './auth.js';
-import  matchRouter from './matches.js';
-import  attachWs  from './ws.js';
-import  startSim  from './sim.js';
+import { authRouter } from './auth.js';
+import { matchRouter } from './matches.js';
+import { attachWs } from './ws.js';
+import { startSim } from './sim.js';
 
 const app = express();
 app.use(helmet(), cors(), express.json());
